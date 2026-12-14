@@ -3,74 +3,306 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-<title>Setready · in opbouw</title>
-<meta name="description" content="Setready: quitclaims voor figuranten op de set, zonder papier. Binnenkort beschikbaar.">
+<title>Setready · quitclaims voor figuranten, getekend op de eigen telefoon</title>
+<meta name="description" content="Setready: figuranten tekenen hun quitclaim op de eigen telefoon. De productie ziet direct wie getekend heeft.">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light;--bg:#F3EFE6;--ink:#111;--mut:#5f584d;--red:#D62718;--sheet:#fffdf8;--rule:#d8d1c3}
+@font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--papier:#f3efe6;--wit:#fbf9f4;--inkt:#111;--grijs:#5e5a52;--haar:#cfc8b8;--rood:#d62718;--rood-donker:#b3241a;--ok:#1f6b3a;--max:1180px;--rand:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 "Helvetica Neue",Arial,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
-.mono{font-family:"Courier Prime","Courier New",ui-monospace,monospace;font-weight:700;letter-spacing:.04em}
-header,footer{padding:20px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-header{border-bottom:2px solid var(--ink)}
-.logo{display:flex;align-items:center;gap:10px;font-size:18px}
-.logo img{height:36px;width:auto;display:block}
-.dot{width:14px;height:14px;border-radius:50%;background:var(--red)}
-.pill{border:2px solid var(--red);color:var(--red);padding:3px 10px;font-size:13px}
-main{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(32px,6vw,88px) max(5vw,16px);max-width:1240px;width:100%;margin:0 auto}
-h1{font-size:clamp(38px,6vw,64px);line-height:1.03;letter-spacing:-.025em;margin:0 0 20px;font-weight:800;text-wrap:balance}
-p{margin:0 0 14px;max-width:46ch}
-.lead{font-size:clamp(18px,2vw,21px)}
-.muted{color:var(--mut)}
-.sheet{background:var(--sheet);border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);position:relative}
-.sheet h2{margin:0;padding:14px 18px;border-bottom:2px solid var(--ink);font-size:14px;display:flex;justify-content:space-between;gap:8px}
-.row{display:grid;grid-template-columns:9.5em minmax(0,1fr);border-bottom:1px solid var(--rule)}
-.row:last-child{border-bottom:0}
-.row span{padding:12px 18px;font-size:15px}
-.row span:first-child{font-size:12px;color:var(--mut);border-right:1px solid var(--rule);display:flex;align-items:center}
-.stamp{position:absolute;right:-14px;top:-22px;transform:rotate(8deg);background:var(--bg);border:3px solid var(--red);color:var(--red);padding:6px 12px;font-size:14px}
-.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
-.steps li{display:flex;gap:12px;align-items:baseline}
-.steps b{color:var(--red);font-size:13px;flex:none;width:2.2em}
-footer{border-top:1px solid var(--rule);color:var(--mut);font-size:14px}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.sheet{margin-right:10px}}
-@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr)}.row span:first-child{border-right:0;padding-bottom:0}.stamp{right:4px}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--papier);color:var(--inkt);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--inkt);text-underline-offset:3px}
+a:hover{color:var(--rood-donker)}
+:focus-visible{outline:3px solid var(--rood);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--inkt);color:var(--wit);padding:8px 14px;z-index:10}
+.skip:focus{left:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--rand)}
+.label{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--rood-donker);margin:0 0 10px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,58px);font-weight:700;margin-bottom:20px}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700;margin-bottom:18px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:62ch}
+.lead{font-size:clamp(18px,1.9vw,21px)}
+.klein{font-size:15px;color:var(--grijs)}
+
+header.kop{border-bottom:2px solid var(--inkt);background:var(--papier)}
+.kop .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
+.kop img{height:30px;width:auto}
+.kop nav{display:flex;gap:22px;font-size:15px;font-weight:500}
+.kop nav a{text-decoration:none}
+.kop nav a:hover{text-decoration:underline}
+.knop{display:inline-block;background:var(--rood);color:#fff;border:2px solid var(--rood);padding:12px 20px;font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.knop:hover{background:var(--rood-donker);border-color:var(--rood-donker);color:#fff}
+.knop.licht{background:transparent;color:var(--inkt);border-color:var(--inkt)}
+.knop.licht:hover{background:var(--inkt);color:var(--wit)}
+
+section{padding:clamp(56px,8vw,104px) 0;border-bottom:1px solid var(--haar)}
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,88px);align-items:center}
+.hero .acties{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--grijs)}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rood);flex:none}
+
+.telefoon{background:var(--inkt);padding:10px;border-radius:34px;box-shadow:12px 12px 0 var(--haar);max-width:300px;margin:0 auto}
+.telefoon img{border-radius:25px;width:100%}
+
+.probleem .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.lijst{list-style:none;padding:0;margin:0;border-top:2px solid var(--inkt)}
+.lijst li{padding:14px 0;border-bottom:1px solid var(--haar)}
+.lijst b{font-weight:600}
+
+.stappen{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--inkt);background:var(--wit)}
+.stappen li{padding:26px 24px 28px;border-right:1px solid var(--haar)}
+.stappen li:last-child{border-right:0}
+.stappen .nr{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--rood-donker);margin-bottom:14px}
+.stappen p{margin:0;font-size:16px}
+
+.scherm{margin:0;display:grid;gap:12px}
+.scherm figcaption{font-size:15px;color:var(--grijs)}
+.scherm figcaption b{color:var(--inkt);font-weight:600}
+.venster{border:2px solid var(--inkt);background:var(--wit);box-shadow:8px 8px 0 var(--haar)}
+.schermen .groep{margin-top:44px}
+.schermen .groep:first-of-type{margin-top:32px}
+.telefoons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);max-width:900px}
+.telefoons .telefoon{max-width:none;padding:7px;border-radius:26px;box-shadow:8px 8px 0 var(--haar)}
+.telefoons .telefoon img{border-radius:20px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.breed{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+
+.veilig .blokken{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--inkt);margin-top:28px}
+.veilig .blok{padding:22px 24px 24px 0;border-bottom:1px solid var(--haar)}
+.veilig .blok p{font-size:16px;margin:0}
+.eerlijk{margin-top:36px;border:1px solid var(--inkt);border-left:5px solid var(--rood);background:var(--wit);padding:20px 24px}
+.eerlijk ul{margin:8px 0 0;padding-left:20px}
+.eerlijk li{margin:4px 0;font-size:16px}
+
+.faq details{border-bottom:1px solid var(--haar)}
+.faq .vragen{border-top:2px solid var(--inkt);margin-top:28px;max-width:820px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:600;font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:26px;font-weight:400;color:var(--rood-donker)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding-bottom:10px;font-size:16px}
+
+.contact{border-bottom:0;background:var(--inkt);color:var(--wit)}
+.contact a{color:var(--wit)}
+.contact .label{color:#ff8a7e}
+.contact .knop{margin-top:10px;text-transform:none;letter-spacing:0;font-size:17px}
+.contact .knop.licht{border-color:var(--wit);color:var(--wit)}
+.contact .knop.licht:hover{background:var(--wit);color:var(--inkt)}
+footer{background:var(--inkt);color:#c9c3b8;font-size:14px;border-top:1px solid #333}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;padding-bottom:24px}
+
+@media(max-width:900px){
+ .hero .wrap,.probleem .wrap,.breed{grid-template-columns:minmax(0,1fr)}
+ .hero .telefoon{max-width:260px}
+ .breed>div{order:-1}
+ .stappen{grid-template-columns:minmax(0,1fr)}
+ .stappen li{border-right:0;border-bottom:1px solid var(--haar)}
+ .stappen li:last-child{border-bottom:0}
+ .veilig .blokken{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kop nav{display:none}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .duo,.veilig .blokken{grid-template-columns:minmax(0,1fr)}
+ .veilig .blok{padding-right:0}
+ .telefoons{gap:10px}
+ .telefoons .telefoon{padding:4px;border-radius:16px;box-shadow:5px 5px 0 var(--haar)}
+ .telefoons .telefoon img{border-radius:12px}
+ .telefoons figcaption{font-size:13px}
+ .kop img{height:26px}
+ .kop .knop{padding:9px 12px;font-size:13px}
+ .hero .telefoon{max-width:220px}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="logo"><img src="img/logo.png" alt="Setready" width="257" height="54"></div>
-<span class="pill mono">IN OPBOUW</span>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<header class="kop">
+<div class="wrap">
+<a href="#inhoud" aria-label="Setready, naar boven"><img src="img/logo.webp" alt="Setready" width="514" height="112"></a>
+<nav aria-label="Pagina">
+<a href="#werkwijze">Zo werkt het</a>
+<a href="#schermen">Schermen</a>
+<a href="#veiligheid">Veiligheid</a>
+<a href="#vragen">Vragen</a>
+</nav>
+<a class="knop" href="#contact">Contact</a>
+</div>
 </header>
-<main>
-<section>
-<h1>Quitclaims op de set, zonder papier.</h1>
-<p class="lead">Figuranten scannen een QR-code, vullen hun gegevens in en tekenen op hun eigen telefoon. Productie ziet direct wie er getekend heeft.</p>
-<p class="muted">We bouwen nu aan de eerste versie. Begin 2027 draaien we de eerste pilot op een Nederlandse tv-set.</p>
-<ul class="steps">
-<li><b class="mono">01</b><span>Scannen op de set, zonder app</span></li>
-<li><b class="mono">02</b><span>Invullen en tekenen in twee minuten</span></li>
-<li><b class="mono">03</b><span>Aftekenlijst en export klaar voor de administratie</span></li>
-</ul>
+
+<main id="inhoud">
+<section class="hero">
+<div class="wrap">
+<div>
+<p class="label">Voor productiemaatschappijen</p>
+<h1>Figuranten tekenen hun quitclaim op de eigen telefoon.</h1>
+<p class="lead">Ze scannen een QR-code op de set, vullen hun gegevens in en tekenen met de vinger. De productie ziet op de aftekenlijst direct wie getekend heeft. Geen app, geen account en geen stapel papier.</p>
+<div class="acties">
+<a class="knop" href="mailto:info@setready.nl?subject=Setready">Plan een demo</a>
+<a class="knop licht" href="#werkwijze">Zo werkt het</a>
+</div>
+<p class="status">In opbouw. De eerste pilot draait in februari 2027.</p>
+</div>
+<div class="telefoon">
+<img src="img/schermen/04-figurant-tekenen.webp" width="560" height="1212" alt="Telefoonscherm van Setready, stap 3 van 3: de figurant zet met de vinger een handtekening in het tekenvak en tikt daarna op Ondertekenen en verzenden.">
+</div>
+</div>
 </section>
-<aside class="sheet" aria-label="Callsheet">
-<span class="stamp mono" aria-hidden="true">UNDER CONSTRUCTION</span>
-<h2 class="mono"><span>CALLSHEET</span></h2>
-<div class="row"><span class="mono">PRODUCTIE</span><span>Setready</span></div>
-<div class="row"><span class="mono">STATUS</span><span>In opbouw</span></div>
-<div class="row"><span class="mono">CALL TIME</span><span>Voorjaar 2027</span></div>
-<div class="row"><span class="mono">GEGEVENS</span><span>Opgeslagen binnen de EU, versleuteld</span></div>
-<div class="row"><span class="mono">COOKIES</span><span>Geen. Deze pagina volgt je niet.</span></div>
-</aside>
+
+<section class="probleem" aria-labelledby="probleem-kop">
+<div class="wrap">
+<div>
+<p class="label">Het probleem</p>
+<h2 id="probleem-kop">Op een draaidag tekenen tientallen figuranten een papieren quitclaim.</h2>
+<p>Daarna begint het werk pas. Formulieren raken kwijt of zijn onleesbaar, de administratie typt alles over en adressen en telefoonnummers liggen op een klembord op de set.</p>
+</div>
+<ul class="lijst">
+<li><b>Kwijt of onleesbaar.</b> Een formulier dat ontbreekt of niet te lezen is, valt vaak pas later op.</li>
+<li><b>Dubbel werk.</b> Financiën typt namen en vergoedingen over voor de betaling.</li>
+<li><b>Gegevens op straat.</b> Papier met adressen en handtekeningen gaat op de set van hand tot hand.</li>
+</ul>
+</div>
+</section>
+
+<section id="werkwijze" aria-labelledby="werkwijze-kop">
+<div class="wrap">
+<p class="label">Zo werkt het</p>
+<h2 id="werkwijze-kop">Drie stappen, van poster tot export.</h2>
+<ol class="stappen">
+<li><span class="nr">01 · OP DE SET</span><h3>Scannen</h3><p>U maakt een draaidag aan en hangt de poster met de QR-code op, of toont de code op een tablet. De code werkt alleen op die dag.</p></li>
+<li><span class="nr">02 · DE FIGURANT</span><h3>Invullen en tekenen</h3><p>De figurant vult zijn gegevens in, ziet de vergoeding en de quitclaimtekst en tekent met de vinger. Na afloop volgt een kopie per mail.</p></li>
+<li><span class="nr">03 · DE PRODUCTIE</span><h3>Aftekenlijst en export</h3><p>De coördinator ziet direct wie getekend heeft. Financiën krijgt een Excel-export voor de betaling en elke quitclaim staat als PDF klaar.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="schermen" class="schermen" aria-labelledby="schermen-kop">
+<div class="wrap">
+<p class="label">Schermen</p>
+<h2 id="schermen-kop">Zo ziet het eruit.</h2>
+<p>Alle namen en gegevens in deze voorbeelden zijn verzonnen.</p>
+
+<div class="groep">
+<h3>De figurant, op de eigen telefoon</h3>
+<div class="telefoons">
+<figure class="scherm">
+<div class="telefoon"><img src="img/schermen/01-figurant-start.webp" width="560" height="1212" loading="lazy" alt="Startscherm Welkom op de set, met de naam van de productie, de draaidag, een knop Beginnen en een link naar wat er met de gegevens gebeurt."></div>
+<figcaption><b>Welkom.</b> Nederlands of Engels.</figcaption>
+</figure>
+<figure class="scherm">
+<div class="telefoon"><img src="img/schermen/03-figurant-quitclaim.webp" width="560" height="1212" loading="lazy" alt="Scherm met de quitclaimtekst en de vergoeding die de figurant gaat tekenen."></div>
+<figcaption><b>Lezen.</b> Tekst en vergoeding.</figcaption>
+</figure>
+<figure class="scherm">
+<div class="telefoon"><img src="img/schermen/05-figurant-klaar.webp" width="560" height="1212" loading="lazy" alt="Eindscherm: de quitclaim is getekend, met een controlecode en de melding dat er een kopie per mail komt."></div>
+<figcaption><b>Klaar.</b> Met controlecode.</figcaption>
+</figure>
+</div>
+</div>
+
+<div class="groep breed">
+<figure class="scherm">
+<img class="venster" src="img/schermen/06-aftekenlijst-desktop.webp" width="1280" height="800" loading="lazy" alt="Aftekenlijst op de computer: tellers voor Controleer, Nog open, Niet op lijst, Getekend en Afwezig. Daaronder een tabel met naam, rol, status, vergoeding, adres en een knop Telefoon tonen.">
+</figure>
+<div>
+<h3>De aftekenlijst</h3>
+<p>Voor de figuratiecoördinator. Wie tekent, staat direct op de lijst. Bij een typfout of een naam die niet op de lijst staat, stelt Setready de juiste persoon voor en kiest de coördinator zelf. Een telefoonnummer verschijnt pas na een klik. Die klik wordt vastgelegd.</p>
+<p class="klein">Een bestaande lijst uit Excel of CSV kunt u plakken of uploaden.</p>
+</div>
+</div>
+
+<div class="groep breed">
+<figure class="scherm">
+<img class="venster" src="img/schermen/15-tablet-scherm.webp" width="1280" height="960" loading="lazy" alt="Tabletscherm met een knop QR tonen, de tellers per status en de lijst van geplande figuranten van vandaag.">
+</figure>
+<div>
+<h3>De tablet op de set</h3>
+<p>Voor de figurantenleider. De tablet toont alleen de QR-code en de lijst van vandaag. Raakt hij kwijt, dan logt de productie-admin hem op afstand uit.</p>
+</div>
+</div>
+
+<div class="groep">
+<h3>De administratie</h3>
+<p>Per figurant een PDF met handtekening en controlecode. In het inzagelog ziet de productie-admin wie wanneer een telefoonnummer, export of PDF heeft bekeken.</p>
+<div class="duo">
+<figure class="scherm">
+<img class="venster" src="img/schermen/08-quitclaims.webp" width="1280" height="800" loading="lazy" alt="Overzicht Quitclaims: per figurant naam, rol, status, vergoeding en een knop om de PDF te openen.">
+<figcaption><b>Quitclaims.</b> Elke getekende quitclaim als PDF.</figcaption>
+</figure>
+<figure class="scherm">
+<img class="venster" src="img/schermen/10-inzagelog.webp" width="1280" height="800" loading="lazy" alt="Inzagelog: per regel wanneer, wie en wat er is ingezien, zoals een telefoonnummer, een export voor Excel of gedownloade PDF's.">
+<figcaption><b>Inzagelog.</b> Wie keek wanneer naar welke gegevens.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+
+<section id="veiligheid" class="veilig" aria-labelledby="veilig-kop">
+<div class="wrap">
+<p class="label">Veiligheid en privacy</p>
+<h2 id="veilig-kop">Gegevens van mensen die één dag voor u werken.</h2>
+<p>Figuranten zijn soms minderjarig en hebben weinig keus. Daarom verwerken we zo weinig mogelijk en leggen we vast wie wat ziet.</p>
+<div class="blokken">
+<div class="blok"><h3>Zo min mogelijk</h3><p>Naam, adres, geboortedatum, telefoon, e-mail, handtekening, rol en vergoeding. Geen BSN, geen IBAN, geen kopie van een ID-bewijs. Geen tracking en geen AI op de gegevens.</p></div>
+<div class="blok"><h3>Iedere rol ziet wat nodig is</h3><p>Productie-admin, financiën, coördinator en tablet hebben elk hun eigen rechten. Dat is in de database afgedwongen. Setready zelf ziet de gegevens van figuranten niet.</p></div>
+<div class="blok"><h3>Inloggen met 2FA</h3><p>Iedereen met een rol logt in met wachtwoord en een code uit een app. Een sessie duurt hooguit 12 uur. Figuranten hebben geen account nodig.</p></div>
+<div class="blok"><h3>Alles vastgelegd</h3><p>Elke inzage van een adres, telefoonnummer, PDF of export staat in het inzagelog. Elke quitclaim krijgt een controlecode van de getekende tekst.</p></div>
+<div class="blok"><h3>Automatisch gewist</h3><p>30 dagen na het einde van de productie wist Setready alles, met herinneringen vooraf en een bewijs van verwijdering.</p></div>
+<div class="blok"><h3>Opslag in de EU</h3><p>Database en bestanden staan in Frankfurt. Onze leveranciers zijn Amerikaanse bedrijven; dat dekken we af met verwerkersovereenkomsten. U krijgt ook een verwerkersovereenkomst van ons.</p></div>
+</div>
+<div class="eerlijk">
+<h3>Wat nog gebeurt vóór de eerste draaidag met echte figuranten</h3>
+<ul>
+<li>Overstap naar betaalde servers met dagelijkse back-ups. Terugzetten wordt één keer getest.</li>
+<li>Verwerkersovereenkomsten met alle leveranciers getekend.</li>
+<li>Een laatste securityreview van de productieomgeving en monitoring op verdachte inlogpogingen.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="vragen" class="faq" aria-labelledby="faq-kop">
+<div class="wrap">
+<p class="label">Veelgestelde vragen</p>
+<h2 id="faq-kop">Vragen over Setready.</h2>
+<div class="vragen">
+<details><summary>Moeten we iets installeren?</summary><p>Nee. Setready draait in de browser, op telefoon, tablet en computer. Figuranten hebben geen app en geen account nodig.</p></details>
+<details><summary>Hoe begint een draaidag?</summary><p>U maakt in Setready een draaidag aan, print de poster met de QR-code van die dag of toont de code op een tablet. Figuranten scannen de code en tekenen. De code werkt alleen op die dag.</p></details>
+<details><summary>Wat als een figurant geen telefoon heeft of het internet uitvalt?</summary><p>Er is een noodpakket om te printen: lege formulieren, een aftekenlijst en een stappenkaart. Papieren quitclaims voegt u later toe en koppelt u aan de juiste persoon.</p></details>
+<details><summary>Hoe werkt het bij minderjarigen?</summary><p>De ouder of voogd tekent mee, op de set op hetzelfde toestel of vooraf via een link.</p></details>
+<details><summary>Hoe lang bewaren jullie de quitclaims?</summary><p>Tot 30 dagen na het einde van de productie. Daarna wist Setready alles automatisch, met herinneringen vooraf en een bewijs van verwijdering. Hebt u de quitclaims langer nodig, download ze dan vóór de wisdatum naar uw eigen archief.</p></details>
+<details><summary>Kunnen jullie de gegevens van figuranten zien?</summary><p>Nee. Ons beheer ziet welke producties er zijn, niet wie er getekend heeft. Dat is in de database afgedwongen.</p></details>
+</div>
+</div>
+</section>
+
+<section id="contact" class="contact" aria-labelledby="contact-kop">
+<div class="wrap">
+<p class="label">Contact</p>
+<h2 id="contact-kop">Een demo of een pilot op uw set?</h2>
+<p class="lead">Mail ons. We laten Setready zien met een voorbeeldproductie en bespreken wat uw set nodig heeft.</p>
+<a class="knop licht" href="mailto:info@setready.nl">info@setready.nl</a>
+</div>
+</section>
 </main>
+
 <footer>
-<span>Setready door Automaite</span>
-<span>&copy; 2026</span>
+<div class="wrap">
+<span>Setready is een product van Automaite</span>
+<span>Deze site gebruikt geen cookies en houdt niet bij wie er kijkt.</span>
+</div>
 </footer>
 </body>
 </html>
