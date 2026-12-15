@@ -39,4 +39,20 @@ for naam, breedte in BREEDTE.items():
                 break
             kwaliteit -= 8
     print(f"{doel.name:32} {im.width}x{im.height}  {kb:6.1f} KB  q{kwaliteit}")
+
+# Uitsneden voor smalle schermen: het belangrijkste deel van een desktopscherm, zodat de tekst op een telefoon leesbaar blijft.
+SNEDEN = {
+    "06-aftekenlijst-desktop": (276, 100, 1056, 600),
+    "08-quitclaims": (276, 100, 1100, 640),
+    "10-inzagelog": (276, 100, 1180, 460),
+    "15-tablet-scherm": (0, 160, 1470, 1300),
+}
+for naam, vak in SNEDEN.items():
+    doel = DOEL / f"{naam}-m.webp"
+    with Image.open(BRON / f"{naam}.png") as im:
+        im = im.convert("RGB").crop(vak)
+        if im.width > 720:
+            im = im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS)
+        im.save(doel, "WEBP", quality=82, method=6)
+    print(f"{doel.name:32} {im.width}x{im.height}  {doel.stat().st_size/1024:6.1f} KB")
 print("Let op: wijkt de verhouding af, pas dan width/height in index.html aan.")

@@ -19,6 +19,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--papier);color:var(--inkt);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
+picture{display:block}
 a{color:var(--inkt);text-underline-offset:3px}
 a:hover{color:var(--rood-donker)}
 :focus-visible{outline:3px solid var(--rood);outline-offset:3px}
@@ -213,7 +214,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 <div class="groep breed">
 <figure class="scherm">
-<img class="venster" src="img/schermen/06-aftekenlijst-desktop.webp" width="1280" height="800" loading="lazy" alt="Aftekenlijst op de computer: tellers voor Controleer, Nog open, Niet op lijst, Getekend en Afwezig. Daaronder een tabel met naam, rol, status, vergoeding, adres en een knop Telefoon tonen.">
+<picture><source media="(max-width: 640px)" srcset="img/schermen/06-aftekenlijst-desktop-m.webp" width="720" height="462"><img class="venster" src="img/schermen/06-aftekenlijst-desktop.webp" width="1280" height="800" loading="lazy" alt="Aftekenlijst op de computer: tellers voor Controleer, Nog open, Niet op lijst, Getekend en Afwezig. Daaronder een tabel met naam, rol, status, vergoeding, adres en een knop Telefoon tonen."></picture>
 </figure>
 <div>
 <h3>De aftekenlijst</h3>
@@ -224,7 +225,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 <div class="groep breed">
 <figure class="scherm">
-<img class="venster" src="img/schermen/15-tablet-scherm.webp" width="1280" height="960" loading="lazy" alt="Tabletscherm met een knop QR tonen, de tellers per status en de lijst van geplande figuranten van vandaag.">
+<picture><source media="(max-width: 640px)" srcset="img/schermen/15-tablet-scherm-m.webp" width="720" height="558"><img class="venster" src="img/schermen/15-tablet-scherm.webp" width="1280" height="960" loading="lazy" alt="Tabletscherm met een knop QR tonen, de tellers per status en de lijst van geplande figuranten van vandaag."></picture>
 </figure>
 <div>
 <h3>De tablet op de set</h3>
@@ -237,11 +238,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <p>Per figurant een PDF met handtekening en controlecode. In het inzagelog ziet de productie-admin wie wanneer een telefoonnummer, export of PDF heeft bekeken.</p>
 <div class="duo">
 <figure class="scherm">
-<img class="venster" src="img/schermen/08-quitclaims.webp" width="1280" height="800" loading="lazy" alt="Overzicht Quitclaims: per figurant naam, rol, status, vergoeding en een knop om de PDF te openen.">
+<picture><source media="(max-width: 640px)" srcset="img/schermen/08-quitclaims-m.webp" width="720" height="472"><img class="venster" src="img/schermen/08-quitclaims.webp" width="1280" height="800" loading="lazy" alt="Overzicht Quitclaims: per figurant naam, rol, status, vergoeding en een knop om de PDF te openen."></picture>
 <figcaption><b>Quitclaims.</b> Elke getekende quitclaim als PDF.</figcaption>
 </figure>
 <figure class="scherm">
-<img class="venster" src="img/schermen/10-inzagelog.webp" width="1280" height="800" loading="lazy" alt="Inzagelog: per regel wanneer, wie en wat er is ingezien, zoals een telefoonnummer, een export voor Excel of gedownloade PDF's.">
+<picture><source media="(max-width: 640px)" srcset="img/schermen/10-inzagelog-m.webp" width="720" height="287"><img class="venster" src="img/schermen/10-inzagelog.webp" width="1280" height="800" loading="lazy" alt="Inzagelog: per regel wanneer, wie en wat er is ingezien, zoals een telefoonnummer, een export voor Excel of gedownloade PDF's."></picture>
 <figcaption><b>Inzagelog.</b> Wie keek wanneer naar welke gegevens.</figcaption>
 </figure>
 </div>
